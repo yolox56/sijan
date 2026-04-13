@@ -51,7 +51,9 @@ export default function UpdateUsuarioForm({ usuario, onUpdate, onCancelar }: Pro
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4 max-w-md">
-      <h2 className="text-xl font-semibold">Editar Usuario #{usuario.id}</h2>
+      {/* <h2 className="text-xl font-semibold">Editar Usuario #{usuario.id}</h2> */}
+       <h2 className="text-xl font-semibold">Editar Usuario: {usuario.nombre}</h2> 
+       {/* muestra el nombre en lugar del ID para mejor UX */}
 
       {error && <p className="text-red-600 text-sm">{error}</p>}
 

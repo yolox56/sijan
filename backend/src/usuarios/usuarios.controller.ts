@@ -21,7 +21,7 @@ import { UsuariosService } from './usuarios.service';
  * @Controller('usuarios') hace que todas las rutas de esta clase
  * empiecen con /usuarios.
  */
-@Controller('users')
+@Controller('users') // se cambio a 'users' para que coincida con el endpoint del frontend
 export class UsuariosController {
   /**
    * NestJS inyecta automáticamente UsuariosService aquí.

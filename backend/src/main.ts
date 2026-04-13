@@ -10,6 +10,11 @@ async function bootstrap() {
     origin: 'http://localhost:3000',
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
   });
+   const server = app.getHttpAdapter().getInstance();
+  server.get('/', (req, res) => {
+    res.send('¡Servidor funcionando!');
+  });
+
 
   // ValidationPipe activa la validación automática de los DTOs.
   // Sin esto, los decoradores @IsString, @IsEmail, etc. no tendrían efecto.

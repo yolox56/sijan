@@ -4,7 +4,8 @@ import UsuarioRow from './UsuarioRow';
 interface Props {
   usuarios: Usuario[];
   onEditar: (usuario: Usuario) => void;
-  onEliminar: (id: string) => void;
+  onEliminar: (usuario: Usuario) => void;
+ // onEliminar: (id: string) => void;
 }
 
 /**

@@ -19,7 +19,7 @@ import UsuariosTable from './View/UsuariosTable';
  * Los subcomponentes (UsuariosTable, CreateUsuarioForm, UpdateUsuarioForm)
  * NO saben nada del estado global ni del API — solo reciben props y disparan callbacks.
  *
- * Flujo:
+ * Flujo: ooooooooooooooooooooooooooooooooooooooooooooooooooyo  
  *   modo='view'   → muestra UsuariosTable con botón "Nuevo Usuario"
  *   modo='create' → muestra CreateUsuarioForm
  *   modo='update' → muestra UpdateUsuarioForm con el usuario seleccionado
@@ -35,7 +35,8 @@ export default function UsuariosPage() {
 
   const handleCrear = async (datos: Parameters<typeof crear>[0]) => {
     await crear(datos);
-    setModo('view'); // vuelve a la lista tras crear
+    setModo('view'); 
+    console.log('Usuario creado, volviendo a la lista');
   };
 
   const handleEditar = (usuario: Usuario) => {
@@ -49,10 +50,15 @@ export default function UsuariosPage() {
     setUsuarioSeleccionado(null);
   };
 
-  const handleEliminar = async (id: string) => {
+/*  const handleEliminar = async (id: string) => {
     if (!confirm(`¿Seguro que deseas eliminar el usuario ${id}?`)) return;
     await eliminar(id);
+  };¨*/
+  const handleEliminar = async (usuario: Usuario) => {
+    if (!confirm(`¿Seguro que deseas eliminar a ${usuario.nombre}?`)) return;
+    await eliminar(usuario.id);
   };
+
 
   const handleCancelar = () => {
     setModo('view');
@@ -80,7 +86,7 @@ export default function UsuariosPage() {
         )}
       </div>
 
-      {/* El componente que se muestra depende del "modo" actual */}
+        {/* El componente que se muestra depende del "modo" actual */}
       {modo === 'view' && (
         <UsuariosTable
           usuarios={usuarios}

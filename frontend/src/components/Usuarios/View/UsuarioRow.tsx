@@ -3,7 +3,8 @@ import { Usuario } from '@/types/usuario';
 interface Props {
   usuario: Usuario;
   onEditar: (usuario: Usuario) => void;
-  onEliminar: (id: string) => void;
+  //onEliminar: (id: string) => void;
+  onEliminar: (usuario: Usuario) => void;
 }
 
 /**
@@ -26,7 +27,8 @@ export default function UsuarioRow({ usuario, onEditar, onEliminar }: Props) {
           Editar
         </button>
         <button
-          onClick={() => onEliminar(usuario.id)}
+          //onClick={() => onEliminar(usuario.id)}
+           onClick={() => onEliminar(usuario)}
           className="text-sm bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded"
         >
           Eliminar

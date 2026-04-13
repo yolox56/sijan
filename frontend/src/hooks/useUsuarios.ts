@@ -48,7 +48,7 @@ export function useUsuarios() {
   }, [cargarUsuarios]);
 
   const crear = async (datos: CreateUsuarioData) => {
-    const nuevo = await apiFetch<Usuario>('/usuarios', {
+    const nuevo = await apiFetch<Usuario>('/users', {
       method: 'POST',
       body: JSON.stringify(datos),
     });
@@ -58,7 +58,7 @@ export function useUsuarios() {
   };
 
   const actualizar = async (id: string, datos: UpdateUsuarioData) => {
-    const actualizado = await apiFetch<Usuario>(`/usuarios/${id}`, {
+    const actualizado = await apiFetch<Usuario>(`/users/${id}`, {
       method: 'PATCH',
       body: JSON.stringify(datos),
     });
@@ -70,7 +70,7 @@ export function useUsuarios() {
   };
 
   const eliminar = async (id: string) => {
-    await apiFetch(`/usuarios/${id}`, { method: 'DELETE' });
+    await apiFetch(`/users/${id}`, { method: 'DELETE' });
     // Filtra el usuario eliminado del estado local.
     setUsuarios((prev) => prev.filter((u) => u.id !== id));
   };
