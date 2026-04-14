@@ -3,6 +3,7 @@
 import { FormEvent, useState } from 'react';
 import { apiFetch } from '@/lib/api';
 import { LoginData, LoginResponse } from '@/types/usuario';
+import Image from 'next/image'; // Componente correcto de Next.js para renderizar imagenes optimizadas.
 
 /**
  * Formulario de inicio de sesion.
@@ -27,7 +28,7 @@ export default function LoginForm() {
 
     // Valida campos vacios.
     if (!nombreUsuario.trim() || !contrasena.trim()) {
-      setError('Debes completar usuario y contrasena.');
+      setError('Debes completar los campos.');
       return;
     }
 
@@ -61,16 +62,30 @@ export default function LoginForm() {
   };
 
   return (
-    <section className="w-full max-w-md rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-      <h1 className="mb-1 text-2xl font-semibold text-[#6E795A]">Iniciar sesion</h1>
+
+    <section className="w-full max-w-md rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
+      <h1 className="mb-1 text-xl font-semibold text-[#6E795A] sm:text-2xl">Iniciar sesion</h1>
       <p className="mb-6 text-sm text-gray-600">
-        Ingresa con tu nombre de usuario y contrasena.
+        Ten a la mano tu numero de empleado.
       </p>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        {/* --- INICIO DE LA IMAGEN CENTRADA --- */}
+            <div className="mb-4 flex justify-center sm:mb-6">
+                <Image 
+                    src="/login.jpg" //imagen optimizada que se encuentra en public/login.jpg
+                    alt="Logo Login"
+                    width={520} 
+                    height={520}
+                sizes="(max-width: 640px) 180px, 280px"
+                className="h-auto w-full max-w-[180px] sm:max-w-[280px]"
+                    //className="rounded-full" // Opcional: si quieres la imagen circular
+                />
+            </div>
+            {/* --- FIN DE LA IMAGEN --- */}
         <div className="flex flex-col gap-1">
           <label htmlFor="nombreUsuario" className="text-sm font-medium text-gray-700">
-            Nombre de usuario
+         Número de empleado:
           </label>
           <input
             id="nombreUsuario"
@@ -79,7 +94,7 @@ export default function LoginForm() {
             value={nombreUsuario}
             onChange={(e) => setNombreUsuario(e.target.value)}
             className="rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#6E795A]"
-            placeholder="Ejemplo: admin"
+           // placeholder="Ejemplo: admin"
           />
         </div>
 

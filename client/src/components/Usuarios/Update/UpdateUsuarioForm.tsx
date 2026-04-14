@@ -51,7 +51,7 @@ export default function UpdateUsuarioForm({ usuario, onUpdate, onCancelar }: Pro
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4 max-w-md">
+    <form onSubmit={handleSubmit} className="flex w-full max-w-md flex-col gap-4">
       {/* <h2 className="text-xl font-semibold">Editar Usuario #{usuario.id}</h2> */}
        <h2 className="text-xl font-semibold">Editar Usuario: {usuario.nombre}</h2> 
        {/* muestra el nombre en lugar del ID para mejor UX */}
@@ -106,18 +106,18 @@ export default function UpdateUsuarioForm({ usuario, onUpdate, onCancelar }: Pro
         />
       </div>
 
-      <div className="flex gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row">
         <button
           type="submit"
           disabled={enviando}
-          className="bg-yellow-500 text-white px-5 py-2 rounded hover:bg-yellow-600 disabled:opacity-50"
+          className="w-full rounded bg-yellow-500 px-5 py-2 text-white hover:bg-yellow-600 disabled:opacity-50 sm:w-auto"
         >
           {enviando ? 'Guardando...' : 'Actualizar'}
         </button>
         <button
           type="button"
           onClick={onCancelar}
-          className="bg-gray-200 text-gray-800 px-5 py-2 rounded hover:bg-gray-300"
+          className="w-full rounded bg-gray-200 px-5 py-2 text-gray-800 hover:bg-gray-300 sm:w-auto"
         >
           Cancelar
         </button>

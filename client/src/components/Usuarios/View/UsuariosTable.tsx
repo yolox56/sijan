@@ -24,7 +24,7 @@ export default function UsuariosTable({ usuarios, onEditar, onEliminar }: Props)
 
   return (
     <div className="overflow-x-auto">
-      <table className="w-full border-collapse text-sm">
+      <table className="w-full min-w-[680px] border-collapse text-sm">
         <thead className="bg-gray-100 text-left">
           <tr>
             <th className="px-4 py-3">ID</th>

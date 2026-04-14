@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { CreateUsuarioData } from '@/types/usuario';
 
+
 interface Props {
   onCreate: (datos: CreateUsuarioData) => Promise<void>;
   onCancelar: () => void;
@@ -45,7 +46,7 @@ export default function CreateUsuarioForm({ onCreate, onCancelar }: Props) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4 max-w-md">
+    <form onSubmit={handleSubmit} className="flex w-full max-w-md flex-col gap-4">
       <h2 className="text-xl font-semibold">Crear Usuario</h2>
 
       {error && <p className="text-red-600 text-sm">{error}</p>}
@@ -99,18 +100,18 @@ export default function CreateUsuarioForm({ onCreate, onCancelar }: Props) {
         />
       </div>
 
-      <div className="flex gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row">
         <button
           type="submit"
           disabled={enviando}
-          className="bg-blue-600 text-white px-5 py-2 rounded hover:bg-blue-700 disabled:opacity-50"
+          className="w-full rounded bg-blue-600 px-5 py-2 text-white hover:bg-blue-700 disabled:opacity-50 sm:w-auto"
         >
           {enviando ? 'Guardando...' : 'Crear'}
         </button>
         <button
           type="button"
           onClick={onCancelar}
-          className="bg-gray-200 text-gray-800 px-5 py-2 rounded hover:bg-gray-300"
+          className="w-full rounded bg-gray-200 px-5 py-2 text-gray-800 hover:bg-gray-300 sm:w-auto"
         >
           Cancelar
         </button>

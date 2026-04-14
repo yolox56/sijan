@@ -6,17 +6,22 @@ import Link from 'next/link';
  */
 export default function Navbar() {
   return (
-    <nav className="bg-[#6E795A] text-white px-6 py-3 flex items-center gap-6">
-      <span className="font-bold text-lg">sijan guarderias</span>
-      <Link href="/" className="hover:underline">
+    <nav className="bg-[#6E795A] text-white px-4 py-3 sm:px-6">
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-5 gap-y-2">
+        <span className="w-full text-lg font-bold sm:w-auto">sijan guarderias</span>
+      <Link href="/" className="text-sm hover:underline sm:text-base">
         Inicio
       </Link>
-      <Link href="/usuarios" className="hover:underline">
+      <Link href="/usuarios" className="text-sm hover:underline sm:text-base">
         Usuarios
       </Link>
-      <Link href="/login" className="hover:underline">
+      <Link href="/login" className="text-sm hover:underline sm:text-base">
         Login
       </Link>
+      <Link href="/sign_up" className="text-sm hover:underline sm:text-base">
+        Sign Up
+      </Link>
+      </div>
     </nav>
   );
 }
