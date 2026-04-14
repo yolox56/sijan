@@ -19,4 +19,12 @@ export class Usuario {
 
   @Column()
   edad!: number;
+
+  /**
+   * Contrasena del usuario.
+   * select: false evita que salga en consultas normales (find/findOne),
+   * reduciendo riesgo de exponerla por accidente.
+   */
+  @Column({ select: false })
+  contrasena!: string;
 }

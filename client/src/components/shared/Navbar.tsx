@@ -14,6 +14,9 @@ export default function Navbar() {
       <Link href="/usuarios" className="hover:underline">
         Usuarios
       </Link>
+      <Link href="/login" className="hover:underline">
+        Login
+      </Link>
     </nav>
   );
 }

@@ -10,9 +10,31 @@ export interface Usuario {
 }
 
 /**
- * Lo que se envía al crear un usuario (sin id, porque la BD lo genera).
+ * Lo que se envia al crear un usuario.
+ * Incluye contrasena porque el backend la necesita para autenticar.
  */
-export type CreateUsuarioData = Omit<Usuario, 'id'>;
+export interface CreateUsuarioData {
+  nombre: string;
+  email: string;
+  edad: number;
+  contrasena: string;
+}
+
+/**
+ * Credenciales para inicio de sesion.
+ */
+export interface LoginData {
+  nombreUsuario: string;
+  contrasena: string;
+}
+
+/**
+ * Respuesta del backend al iniciar sesion.
+ */
+export interface LoginResponse {
+  mensaje: string;
+  usuario: Usuario;
+}
 
 /**
  * Lo que se envía al actualizar: todos los campos son opcionales.

@@ -1,7 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { CreateUsuarioDto } from './dto/create-usuario.dto';
+import { LoginUsuarioDto } from './dto/login-usuario.dto';
 import { UpdateUsuarioDto } from './dto/update-usuario.dto';
 import { Usuario } from './entities/usuario.entity';
 
@@ -29,6 +30,38 @@ export class UsuariosService {
   create(createUsuarioDto: CreateUsuarioDto): Promise<Usuario> {
     const nuevoUsuario = this.usuariosRepository.create(createUsuarioDto);
     return this.usuariosRepository.save(nuevoUsuario);
+  }
+
+  /**
+   * Valida credenciales de inicio de sesion.
+   * Flujo:
+   * 1) Busca por nombre de usuario incluyendo la columna contrasena.
+   * 2) Compara la contrasena enviada con la almacenada.
+   * 3) Si coincide, devuelve usuario sin contrasena.
+   */
+  async login(loginUsuarioDto: LoginUsuarioDto) {
+    const usuarioConContrasena = await this.usuariosRepository
+      .createQueryBuilder('usuario')
+      .addSelect('usuario.contrasena')
+      .where('usuario.nombre = :nombre', {
+        nombre: loginUsuarioDto.nombreUsuario,
+      })
+      .getOne();
+
+    if (!usuarioConContrasena) {
+      throw new UnauthorizedException('Usuario o contrasena incorrectos');
+    }
+
+    if (usuarioConContrasena.contrasena !== loginUsuarioDto.contrasena) {
+      throw new UnauthorizedException('Usuario o contrasena incorrectos');
+    }
+
+    const { contrasena: _contrasena, ...usuarioSeguro } = usuarioConContrasena;
+
+    return {
+      mensaje: 'Inicio de sesion correcto.',
+      usuario: usuarioSeguro,
+    };
   }
 
   /** Devuelve todos los usuarios. */

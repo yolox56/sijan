@@ -3,11 +3,13 @@ import {
   Controller,
   Delete,
   Get,
+  HttpCode,
   Param,
   Patch,
   Post,
 } from '@nestjs/common';
 import { CreateUsuarioDto } from './dto/create-usuario.dto';
+import { LoginUsuarioDto } from './dto/login-usuario.dto';
 import { UpdateUsuarioDto } from './dto/update-usuario.dto';
 import { UsuariosService } from './usuarios.service';
 
@@ -37,6 +39,17 @@ export class UsuariosController {
   @Post()
   create(@Body() createUsuarioDto: CreateUsuarioDto) {
     return this.usuariosService.create(createUsuarioDto);
+  }
+
+  /**
+   * POST /users/login
+   * Valida credenciales (nombre de usuario + contrasena).
+   * @HttpCode(200) deja respuesta exitosa con status 200.
+   */
+  @Post('login')
+  @HttpCode(200)
+  login(@Body() loginUsuarioDto: LoginUsuarioDto) {
+    return this.usuariosService.login(loginUsuarioDto);
   }
 
   /**

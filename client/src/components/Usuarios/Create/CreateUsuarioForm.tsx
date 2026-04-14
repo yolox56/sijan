@@ -18,6 +18,7 @@ export default function CreateUsuarioForm({ onCreate, onCancelar }: Props) {
     nombre: '',
     email: '',
     edad: 0,
+    contrasena: '',
   });
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -79,6 +80,19 @@ export default function CreateUsuarioForm({ onCreate, onCancelar }: Props) {
           type="number"
           min={0}
           value={form.edad}
+          onChange={handleChange}
+          required
+          className="border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+        />
+      </div>
+
+      <div className="flex flex-col gap-1">
+        <label className="text-sm font-medium">Contrasena</label>
+        <input
+          name="contrasena"
+          type="password"
+          minLength={6}
+          value={form.contrasena}
           onChange={handleChange}
           required
           className="border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"

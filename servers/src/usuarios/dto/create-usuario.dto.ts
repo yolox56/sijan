@@ -1,4 +1,4 @@
-import { IsString, IsEmail, IsInt,  Min } from 'class-validator';
+import { IsString, IsEmail, IsInt, MinLength } from 'class-validator';
 
 /**
  * DTO (Data Transfer Object): define la "forma" del cuerpo (body) que debe
@@ -20,6 +20,10 @@ export class CreateUsuarioDto {
   @IsInt()
   /*@Min(0)*/
   edad!: number;
+
+  @IsString()
+  @MinLength(6)
+  contrasena!: string;
 }
 
 
