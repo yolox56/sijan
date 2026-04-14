@@ -6,8 +6,8 @@ import Link from 'next/link';
  */
 export default function Navbar() {
   return (
-    <nav className="bg-blue-600 text-white px-6 py-3 flex items-center gap-6">
-      <span className="font-bold text-lg">Practica01</span>
+    <nav className="bg-[#6E795A] text-white px-6 py-3 flex items-center gap-6">
+      <span className="font-bold text-lg">sijan guarderias</span>
       <Link href="/" className="hover:underline">
         Inicio
       </Link>

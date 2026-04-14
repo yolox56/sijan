@@ -6,8 +6,8 @@ import './globals.css';
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Practica01 — Guía Frontend + Backend',
-  description: 'Proyecto guía CRUD con Next.js y NestJS',
+  title: 'gobierno del estado-Sijan',
+  description: 'sijan guarderias',
 };
 
 /**

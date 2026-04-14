@@ -7,16 +7,16 @@ import Link from 'next/link';
 export default function HomePage() {
   return (
     <main className="flex flex-col items-center justify-center flex-1 p-12 gap-6 text-center">
-      <h1 className="text-4xl font-bold text-blue-600">Practica01</h1>
+      <h1 className="text-4xl font-bold text-[#6E795A]">sijan guarderias</h1>
       <p className="text-gray-600 max-w-lg">
-        Proyecto guía: Next.js + NestJS + API simple en Express.
-        Explora el CRUD de usuarios para ver cómo se conecta el frontend con el backend.
+        Bienvenido a la aplicación de gestión de guarderías.
+         Aquí podrás administrar usuarios, programar actividades y mucho más. ¡Explora las funcionalidades y disfruta de la experiencia!
       </p>
       <Link
         href="/usuarios"
-        className="mt-4 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"
+        className="mt-4 bg-[#6E795A] text-white px-6 py-3 rounded-lg hover:bg-[#5a674a] transition-colors"
       >
-        Ver Usuarios
+        Ver Usuarios //iniciar sesion o registrarse
       </Link>
     </main>
   );
