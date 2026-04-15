@@ -64,8 +64,8 @@ export default function LoginForm() {
   return (
 
     <section className="w-full max-w-md rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-      <h1 className="mb-1 text-xl font-semibold text-[#6E795A] sm:text-2xl">Iniciar sesion</h1>
-      <p className="mb-6 text-sm text-gray-600">
+      <h1 className="mb-1 text-xl font-semibold text-[#6E795A] sm:text-2xl text-center">Iniciar sesion</h1>
+      <p className="mb-6 text-sm text-gray-600 text-center">
         Ten a la mano tu numero de empleado.
       </p>
 
@@ -73,7 +73,7 @@ export default function LoginForm() {
         {/* --- INICIO DE LA IMAGEN CENTRADA --- */}
             <div className="mb-4 flex justify-center sm:mb-6">
                 <Image 
-                    src="/login.jpg" //imagen optimizada que se encuentra en public/login.jpg
+                    src="/login.png" //imagen optimizada que se encuentra en public/login.jpg
                     alt="Logo Login"
                     width={520} 
                     height={520}
@@ -100,7 +100,7 @@ export default function LoginForm() {
 
         <div className="flex flex-col gap-1">
           <label htmlFor="contrasena" className="text-sm font-medium text-gray-700">
-            Contrasena
+            Contraseña:
           </label>
           <input
             id="contrasena"

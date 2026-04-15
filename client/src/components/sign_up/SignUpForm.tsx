@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useState } from 'react';
+import Image from 'next/image';
 
 interface SignUpData {
   usuario: string;
@@ -73,15 +74,27 @@ export default function SignUpForm() {
   };
 
   return (
-    <section className="w-full max-w-lg rounded-2xl border border-[#c7c6ba] bg-[#DBDACE] p-5 shadow-sm sm:p-7">
+    <section className="w-full max-w-lg rounded-2xl border border-[#c7c6ba] bg-transparent p-5 shadow-sm sm:p-7">
       {/* Titulo principal con color solicitado. */}
-      <h1 className="mb-2 text-2xl font-bold text-[#283c2A] sm:text-3xl">Registro del empleado</h1>
-      <p className="mb-5 text-sm text-[#3f4b40] sm:mb-6">
+      <h1 className="mb-2 text-2xl font-bold text-[#283c2A] sm:text-3xl text-center">Registro del empleado</h1>
+      <p className="mb-5 text-sm text-[#3f4b40] sm:mb-6 text-center">
         Completa los datos para validar el registro.
       </p>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-1 justify-center items-center">
+            <Image
+                              src="/login.png" //imagen optimizada que se encuentra en public/login.jpg
+                              alt="Logo login"
+                              width={520} 
+                              height={5 20}
+                          sizes="(max-width: 640px) 180px, 280px"
+                          className="h-auto w-full max-w-[180px] sm:max-w-[280px]"
+                              //className="rounded-full" // Opcional: si quieres la imagen circular
+                          />
+        </div>
+      
+
           <label htmlFor="usuario" className="text-sm font-medium text-[#283c2A]">
             Número de empleado
           </label>
@@ -94,7 +107,7 @@ export default function SignUpForm() {
             className="rounded-md border border-[#b7b7ad] bg-transparent px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#283c2A]"
             placeholder=" 7 caracteres"
           />
-        </div>
+        
 
         <div className="flex flex-col gap-1">
           <label htmlFor="clave" className="text-sm font-medium text-[#283c2A]">

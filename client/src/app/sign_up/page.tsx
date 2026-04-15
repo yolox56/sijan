@@ -8,7 +8,7 @@ import SignUpForm from '@/components/sign_up/SignUpForm';
  */
 export default function SignUpPage() {
   return (
-    <main className="flex min-h-[calc(100vh-80px)] items-center justify-center bg-[#DBDACE] p-6">
+    <main className="flex min-h-[calc(100vh-80px)] items-center justify-center bg-transparent p-6">
       <SignUpForm />
     </main>
   );
