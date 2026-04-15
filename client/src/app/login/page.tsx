@@ -6,7 +6,7 @@ import LoginForm from '@/components/login/LoginForm';
  */
 export default function LoginPage() {
   return (
-    <main className="flex min-h-[calc(100vh-80px)] items-center justify-center bg-transparent p-6">
+    <main className="flex min-h-[calc(50vh-50px)] items-center justify-center bg-transparent p-6">
       <LoginForm />
     </main>
   );

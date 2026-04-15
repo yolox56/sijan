@@ -37,14 +37,14 @@ export default function Sidebar() {
       {/* 3. SIDEBAR:*/}
        
       <aside className={`
-        fixed top-0 left-0 z-[60] h-screen w-65 bg-[#283C2A] text-white p-6 
+        fixed top-0 left-0 z-[60] h-screen w-64 bg-[#283C2A] text-white p-6 
         transition-transform duration-300 ease-in-out shadow-2xl
         ${isOpen ? 'translate-x-0' : '-translate-x-full'}
       `}>
         
         <div className="flex flex-col h-full">
           {/* Logo - Añadimos margen superior para que no lo tape el botón si es necesario */}
-          <div className="mb-10 px-2 mt-25 top-20">
+          <div className="mb-10 px-2 mt-24 top-20">
             <span className="text-xl font-bold tracking-wider ">sijan guarderiasssss</span>
           </div>
 

@@ -42,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {/* --- SIDEBAR IZQUIERDA --- */}
 
            {/* --- CONTENEDOR CENTRAL (Main + Footer) --- */}
-          <div className="flex-1 flex flex-col md:ml-64">
+          <div className="flex-1 flex flex-col ">
             
             {/* Contenido de la página */}
             <main className="flex-1 p-6">

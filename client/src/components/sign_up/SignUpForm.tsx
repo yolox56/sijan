@@ -76,7 +76,7 @@ export default function SignUpForm() {
   return (
     <section className="w-full max-w-lg rounded-2xl border border-[#c7c6ba] bg-transparent p-5 shadow-sm sm:p-7">
       {/* Titulo principal con color solicitado. */}
-      <h1 className="mb-2 text-2xl font-bold text-[#283c2A] sm:text-3xl text-center">Registro del empleado</h1>
+      <h1 className="mb-2 text-2xl font-bold text-[#6E795A] sm:text-3xl text-center">Registro del empleado</h1>
       <p className="mb-5 text-sm text-[#3f4b40] sm:mb-6 text-center">
         Completa los datos para validar el registro.
       </p>
@@ -87,7 +87,7 @@ export default function SignUpForm() {
                               src="/login.png" //imagen optimizada que se encuentra en public/login.jpg
                               alt="Logo login"
                               width={520} 
-                              height={5 20}
+                              height={520}
                           sizes="(max-width: 640px) 180px, 280px"
                           className="h-auto w-full max-w-[180px] sm:max-w-[280px]"
                               //className="rounded-full" // Opcional: si quieres la imagen circular
